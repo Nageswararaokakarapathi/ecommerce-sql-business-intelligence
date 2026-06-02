@@ -5,26 +5,25 @@
 -- =========================
 -- KPI METRICS
 -- =========================
-
 -- Total Revenue
 SELECT ROUND(SUM(TotalPrice),2) AS Total_Revenue
-FROM data;
+FROM ecom.data;
 
 -- Total Orders
 SELECT COUNT(*) AS Total_Orders
-FROM data;
+FROM ecom.data;
 
 -- Unique Customers
 SELECT COUNT(DISTINCT CustomerID) AS Unique_Customers
-FROM data;
+FROM ecom.data;
 
 -- Average Order Value
 SELECT ROUND(AVG(TotalPrice),2) AS Avg_Order_Value
-FROM data;
+FROM ecom.data;
 
 -- Total Units Sold
 SELECT SUM(Quantity) AS Units_Sold
-FROM data;
+FROM ecom.data;
 
 -- =========================
 -- PRODUCT ANALYSIS
@@ -33,14 +32,14 @@ FROM data;
 -- Revenue by Product
 SELECT Product,
        ROUND(SUM(TotalPrice),2) AS Revenue
-FROM data
+FROM ecom.data
 GROUP BY Product
 ORDER BY Revenue DESC;
 
 -- Quantity Sold by Product
 SELECT Product,
        SUM(Quantity) AS UnitsSold
-FROM data
+FROM ecom.data
 GROUP BY Product
 ORDER BY UnitsSold DESC;
 
@@ -48,7 +47,7 @@ ORDER BY UnitsSold DESC;
 SELECT Product,
        SUM(TotalPrice) AS Revenue,
        RANK() OVER(ORDER BY SUM(TotalPrice) DESC) AS ProductRank
-FROM data
+FROM ecom.data
 GROUP BY Product;
 
 -- =========================
@@ -58,7 +57,7 @@ GROUP BY Product;
 -- Top Customers
 SELECT CustomerID,
        ROUND(SUM(TotalPrice),2) AS TotalSpent
-FROM data
+FROM ecom.data
 GROUP BY CustomerID
 ORDER BY TotalSpent DESC
 LIMIT 10;
@@ -67,7 +66,7 @@ LIMIT 10;
 SELECT CustomerID,
        SUM(TotalPrice) AS Revenue,
        DENSE_RANK() OVER(ORDER BY SUM(TotalPrice) DESC) AS CustomerRank
-FROM data
+FROM ecom.data
 GROUP BY CustomerID;
 
 -- =========================
@@ -78,14 +77,14 @@ GROUP BY CustomerID;
 SELECT ReferralSource,
        COUNT(*) AS Orders,
        ROUND(SUM(TotalPrice),2) AS Revenue
-FROM data
+FROM ecom.data
 GROUP BY ReferralSource
 ORDER BY Revenue DESC;
 
 -- Average Order Value by Channel
 SELECT ReferralSource,
        ROUND(AVG(TotalPrice),2) AS AvgOrderValue
-FROM data
+FROM ecom.data
 GROUP BY ReferralSource;
 
 -- =========================
@@ -95,14 +94,14 @@ GROUP BY ReferralSource;
 -- Payment Method Usage
 SELECT PaymentMethod,
        COUNT(*) AS Orders
-FROM data
+FROM ecom.data
 GROUP BY PaymentMethod
 ORDER BY Orders DESC;
 
 -- Revenue by Payment Method
 SELECT PaymentMethod,
        ROUND(SUM(TotalPrice),2) AS Revenue
-FROM Data
+FROM ecom.Data
 GROUP BY PaymentMethod;
 
 -- =========================
@@ -112,13 +111,13 @@ GROUP BY PaymentMethod;
 -- Order Status Count
 SELECT OrderStatus,
        COUNT(*) AS Orders
-FROM data
+FROM ecom.data
 GROUP BY OrderStatus;
 
 -- Revenue by Order Status
 SELECT OrderStatus,
        ROUND(SUM(TotalPrice),2) AS Revenue
-FROM data
+FROM ecom.data
 GROUP BY OrderStatus;
 
 -- =========================
@@ -128,7 +127,7 @@ SELECT
     YEAR(STR_TO_DATE(Date, '%d %M %Y')) AS Year,
     MONTH(STR_TO_DATE(Date, '%d %M %Y')) AS Month,
     ROUND(SUM(TotalPrice),2) AS Revenue
-FROM data
+FROM ecom.data
 GROUP BY 
     YEAR(STR_TO_DATE(Date, '%d %M %Y')),
     MONTH(STR_TO_DATE(Date, '%d %M %Y'))
