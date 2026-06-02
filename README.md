@@ -1,4 +1,5 @@
 🚀 📊 E-COMMERCE BUSINESS INTELLIGENCE PROJECT (SQL)
+
 🧠 PROJECT OVERVIEW
 
 This project analyzes real-world e-commerce data using SQL to extract meaningful business insights.
@@ -21,9 +22,18 @@ Table Name: ecommerce_orders
 
 Columns:
 
-OrderID, Date, CustomerID, Product, Quantity, UnitPrice,
-PaymentMethod, OrderStatus, ItemsInCart, CouponCode,
-ReferralSource, TotalPrice
+OrderID
+Date
+CustomerID
+Product
+Quantity
+UnitPrice
+PaymentMethod
+OrderStatus
+ItemsInCart
+CouponCode
+ReferralSource
+TotalPrice
 
 📊 KEY BUSINESS KPIs
 💰 Total Revenue
@@ -107,7 +117,6 @@ Promote top revenue-generating products
 Improve low-performing payment methods
 Implement customer retention strategies
 Optimize operations to reduce cancellations
-
 📁 PROJECT STRUCTURE
 Ecommerce-SQL-Analytics/
 │
