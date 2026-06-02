@@ -261,6 +261,15 @@ Ecommerce-SQL-Analytics/
 
 👤 AUTHOR
 
+K. Durga Nageswararao
+
+Aspiring Data Analyst | M.Sc. Statistics
+
+LinkedIn: (www.linkedin.com/in/
+durganageswararao)
+
+GitHub: https://github.com/Nageswararaokakarapathi
+
 Data Analytics Project | SQL Portfolio Case Study
 
 ⭐ NOTE
