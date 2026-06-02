@@ -1,2 +1,134 @@
-# ecommerce-sql-business-intelligence
-End-to-end E-Commerce Sales, Customer, Product &amp; Marketing Analytics using SQL to generate actionable business insights and KPIs
+🚀 📊 E-COMMERCE BUSINESS INTELLIGENCE PROJECT (SQL)
+🧠 PROJECT OVERVIEW
+
+This project analyzes real-world e-commerce data using SQL to extract meaningful business insights.
+
+The goal is to transform raw transactional data into actionable business intelligence for decision-making.
+
+🎯 BUSINESS OBJECTIVE
+
+The analysis focuses on answering key business questions:
+
+📈 How is overall sales performance trending?
+🛍️ Which products generate the most revenue?
+👥 Who are the most valuable customers?
+📣 Which marketing channels drive sales?
+💳 What are the preferred payment methods?
+🚚 How efficient are order operations?
+🧱 DATASET INFORMATION
+
+Table Name: ecommerce_orders
+
+Columns:
+
+OrderID, Date, CustomerID, Product, Quantity, UnitPrice,
+PaymentMethod, OrderStatus, ItemsInCart, CouponCode,
+ReferralSource, TotalPrice
+
+📊 KEY BUSINESS KPIs
+💰 Total Revenue
+SELECT ROUND(SUM(TotalPrice),2) AS Total_Revenue
+FROM ecommerce_orders;
+📦 Total Orders
+SELECT COUNT(*) AS Total_Orders
+FROM ecommerce_orders;
+👥 Unique Customers
+SELECT COUNT(DISTINCT CustomerID) AS Unique_Customers
+FROM ecommerce_orders;
+📈 Average Order Value
+SELECT ROUND(AVG(TotalPrice),2) AS Avg_Order_Value
+FROM ecommerce_orders;
+🛍️ PRODUCT PERFORMANCE ANALYSIS
+💰 Revenue by Product
+SELECT Product,
+       ROUND(SUM(TotalPrice),2) AS Revenue
+FROM ecommerce_orders
+GROUP BY Product
+ORDER BY Revenue DESC;
+📦 Quantity Sold by Product
+SELECT Product,
+       SUM(Quantity) AS UnitsSold
+FROM ecommerce_orders
+GROUP BY Product
+ORDER BY UnitsSold DESC;
+👥 CUSTOMER ANALYSIS
+💎 Top Customers
+SELECT CustomerID,
+       ROUND(SUM(TotalPrice),2) AS TotalSpent
+FROM ecommerce_orders
+GROUP BY CustomerID
+ORDER BY TotalSpent DESC
+LIMIT 10;
+🧠 Customer Ranking
+SELECT CustomerID,
+       SUM(TotalPrice) AS Revenue,
+       DENSE_RANK() OVER(ORDER BY SUM(TotalPrice) DESC) AS CustomerRank
+FROM ecommerce_orders
+GROUP BY CustomerID;
+📣 MARKETING ANALYSIS
+🚀 Revenue by Referral Source
+SELECT ReferralSource,
+       COUNT(*) AS Orders,
+       ROUND(SUM(TotalPrice),2) AS Revenue
+FROM ecommerce_orders
+GROUP BY ReferralSource
+ORDER BY Revenue DESC;
+💳 PAYMENT ANALYSIS
+💡 Payment Method Usage
+SELECT PaymentMethod,
+       COUNT(*) AS Orders
+FROM ecommerce_orders
+GROUP BY PaymentMethod
+ORDER BY Orders DESC;
+🚚 ORDER OPERATIONS ANALYSIS
+📦 Order Status Distribution
+SELECT OrderStatus,
+       COUNT(*) AS Orders
+FROM ecommerce_orders
+GROUP BY OrderStatus;
+📈 MONTHLY SALES TREND
+📊 Revenue Trend Over Time
+SELECT YEAR(STR_TO_DATE(Date,'%d %M %Y')) AS Year,
+       MONTH(STR_TO_DATE(Date,'%d %M %Y')) AS Month,
+       ROUND(SUM(TotalPrice),2) AS Revenue
+FROM ecommerce_orders
+GROUP BY YEAR(STR_TO_DATE(Date,'%d %M %Y')),
+         MONTH(STR_TO_DATE(Date,'%d %M %Y'))
+ORDER BY Year, Month;
+💡 KEY BUSINESS INSIGHTS
+Revenue is highly concentrated in a few top products
+A small group of customers generates majority of revenue
+Marketing channels show uneven performance
+Sales trends fluctuate monthly (seasonality detected)
+Payment preferences are dominated by few methods
+📌 BUSINESS RECOMMENDATIONS
+Focus marketing on high-performing referral channels
+Promote top revenue-generating products
+Improve low-performing payment methods
+Implement customer retention strategies
+Optimize operations to reduce cancellations
+
+📁 PROJECT STRUCTURE
+Ecommerce-SQL-Analytics/
+│
+├── queries.sql
+├── dataset.csv
+├── README.md
+└── dashboard_screenshots/
+🚀 PROJECT IMPACT
+
+This project demonstrates:
+
+✔ SQL for real-world business analysis
+✔ KPI tracking and reporting
+✔ Customer & product segmentation
+✔ Marketing performance evaluation
+✔ Data-driven decision making
+
+👤 AUTHOR
+
+Data Analytics Project | SQL Portfolio Case Study
+
+⭐ NOTE
+
+If you like this project, feel free to star the repository!
